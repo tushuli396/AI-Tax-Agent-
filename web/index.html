@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GreenGrowth AI Tax Return Agent</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+
+  <style>
+    body {
+      background-color: #f5f7f6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .gg-header-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 4px solid #1f7f5c; 
+      margin-right: 12px;
+      background-color: #ffffff;
+
+      background-image: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAPEhAQEA8RERASFhUWFxUVEBYQEBsRFRgWFhgVFhcYHiggGBolGxUVITEhJSkrLi4uFx8zODMsNygtLisBCgoKDQ0OEQ8OFTcdFR43KzctNzctKyswKzc3Ky0tKy0rKystKy0rKy0rKystLSstKzcrKy03KystKysrKysrK//AABEIAMgAyAMBIgACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABgcBAgUDBP/EAEAQAAEDAgMDCQQHCAMBAQAAAAEAAgMEEQUSIQYxUQcTIjJBYXGBkRRSYrFCcnSCobLBIyQlMzRUc9FTkpPwF//EABgBAQEBAQEAAAAAAAAAAAAAAAABAgQD/8QAIxEBAQACAQIHAQEAAAAAAAAAAAECEQMhQQQTMTNRgbFhIv/aAAwDAQACEQMRAD8AvFERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBFgrCDZFqiDZF4yyBgLnODWjUkmwt3lRSv5QqSNxaxskxHa0BrfIneroTFFDKHlDpZHBr2yRX7SA5vmQpbFK17Q5rg5pFwQbi3cU0PZFqig2Raog2Raog2Raog2Raog2RarCDdECICIiAiIgw5arZy1VSiIiCutvK+SpqY8PhOl25u97uPcApTguy1NSsAEbXv+k9wDnE919wUQlcIsau/QF4tw6TbBWU8aEeKDh4xspS1Q1jEb9OkwBrvA9hXWoqRkDGRRtysYLAdyrfHdm6ylikqHVhc1pvlDng6lSzk/lc+ijc5xccz9SST1uKDp4tjEFIGGd+UPJA0J18l8Mm19EJGwiUue4gdFpc253AlcTlW/k0/wDkP5V0Nndk6WOKB7og6azXl5Jvn36dwQSm64GIbYUUDix0uZw35BnAPAla7d17oKSRzDZzyGA8A7efRQTZ+vw2CP8AeKd80xvcloc23Aa/igszCcbp6sEwSB1t46rx4groKoKPEoY6+GWja+OJzmtLHfEbOA7u1WxXz81HJJ7jXO9ASg+DF9oqWk0mlAd7o6T/ADA3LzwramkqnZIpen7rhkcfC+9VpguIUvOyT17HzPcbgWu253k6+gWdoa+ieY5KKJ8ErTc6WbpuI10N0FyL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");
+      background-size: 90%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .gg-header-text-main {
+      font-weight: 600;
+      color: #3f3f3f;
+      margin-bottom: 0;
+      line-height: 1.1;
+    }
+    .gg-header-text-sub {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin-bottom: 0;
+    }
+    .gg-brand-green {
+      color: #1f7f5c;
+    }
+    .gg-brand-bg {
+      background: linear-gradient(135deg, #1f7f5c, #39a37a);
+    }
+    .card {
+      border-radius: 14px;
+      border: 1px solid #e0e4e2;
+    }
+    .form-label {
+      font-weight: 500;
+    }
+    #out {
+      max-height: 260px;
+      overflow: auto;
+      background-color: #0b1720;
+      color: #e2f3ea;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-family: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      white-space: pre-wrap;
+    }
+    .download-link {
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container py-4 py-lg-5">
+    <!-- Header -->
+    <div class="d-flex align-items-center mb-4">
+      <div class="gg-header-ring"></div>
+
+      <div>
+        <p class="gg-header-text-main">
+          GreenGrowth CPAs - AI Tax Return Agent
+        </p>
+        <p class="gg-header-text-sub">
+          Prototype for automated W-2 and 1099 intake, tax computation, and summary generation.
+        </p>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card shadow-sm">
+          <div class="card-header bg-white border-0 pb-0">
+            <h5 class="mb-1">Upload tax documents</h5>
+            <p class="text-muted mb-0" style="font-size: 0.9rem;">
+              Attach W-2, 1099-NEC, or 1099-INT PDFs. The agent will parse what it can, compute tax, and generate a summary.
+            </p>
+          </div>
+          <div class="card-body">
+            <form id="f" enctype="multipart/form-data" method="post" action="/upload">
+              <div class="mb-3">
+                <label for="filing_status" class="form-label">Filing status</label>
+                <select class="form-select" id="filing_status" name="filing_status">
+                  <option value="single" selected>Single</option>
+                  <option value="married_filing_jointly">Married filing jointly</option>
+                  <option value="married_filing_separately">Married filing separately</option>
+                  <option value="head_of_household">Head of household</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="dependents" class="form-label">Number of dependents</label>
+                <input type="number" class="form-control" id="dependents" name="dependents" value="0" min="0">
+              </div>
+
+              <div class="mb-3">
+                <label for="files" class="form-label">Tax form PDFs</label>
+                <input class="form-control" type="file" id="files" name="files" multiple>
+                <div class="form-text">
+                  Example filenames: w2_box_values.pdf, nec_box_values.pdf, int_box_values.pdf
+                </div>
+              </div>
+
+              <button type="submit" class="btn gg-brand-bg text-white w-100">
+                Run tax computation
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Output panel -->
+      <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white border-0 pb-0">
+            <h5 class="mb-1">Computation result</h5>
+            <p class="text-muted mb-0" style="font-size: 0.9rem;">
+              The JSON below mirrors the TaxResult object that powers the PDF summary.
+            </p>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <pre id="out" class="mb-2">{ }</pre>
+            <div id="download" class="download-link"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+
+  <script>
+    const form = document.getElementById('f');
+    const out = document.getElementById('out');
+    const downloadDiv = document.getElementById('download');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      out.textContent = "Running computation...";
+      downloadDiv.textContent = "";
+
+      const fd = new FormData(form);
+      try {
+        const res = await fetch('/upload', { method: 'POST', body: fd });
+        if (!res.ok) {
+          out.textContent = "Error: " + res.status + " " + res.statusText;
+          return;
+        }
+        const data = await res.json();
+        out.textContent = JSON.stringify(data.result, null, 2);
+
+        if (data.temp_dir) {
+          const url = window.location.origin + "/download?temp_dir=" + encodeURIComponent(data.temp_dir);
+          downloadDiv.innerHTML = `
+            <a href="${url}" class="link-success" target="_blank">
+              Download tax summary PDF
+            </a>
+          `;
+        }
+      } catch (err) {
+        out.textContent = "Unexpected error running computation: " + err;
+      }
+    });
+  </script>
+</body>
+</html>

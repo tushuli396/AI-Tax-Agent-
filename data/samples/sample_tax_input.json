@@ -1,0 +1,28 @@
+{
+  "filing_status": "single",
+  "dependents": 0,
+  "w2s": [
+    {
+      "employer_name": "Acme",
+      "employer_ein": "12-3456789",
+      "wages": 65000,
+      "federal_withheld": 7000
+    }
+  ],
+  "nec1099s": [
+    {
+      "payer_name": "SideCo",
+      "payer_tin": "98-7654321",
+      "nonemployee_comp": 5000,
+      "federal_withheld": 0
+    }
+  ],
+  "int1099s": [
+    {
+      "payer_name": "Bank",
+      "payer_tin": "11-1111111",
+      "interest_income": 200,
+      "federal_withheld": 0
+    }
+  ]
+}
